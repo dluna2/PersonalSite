@@ -1,7 +1,6 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './Navbar';
-import Footer from './Footer';
 import proPic from './assets/images/proPic.jpg';
 import facebookIcon from './assets/images/facebookIcon.svg';
 import instagramIcon from './assets/images/instagramIcon.svg';
@@ -9,9 +8,9 @@ import linkedInIcon from './assets/images/linkedInIcon.svg';
 import gitHubIcon from './assets/images/gitHubIcon.svg';
 import './App.css';
 import { useTranslation } from 'react-i18next';
-import About from './about';
 
-// Home page with proPic and user info+icons
+const About = lazy(() => import('./about'));
+
 const Home = () => {
   const { t } = useTranslation('app');
   return (
@@ -46,12 +45,18 @@ function App() {
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
+        <Route
+          path="/about"
+          element={
+            <Suspense fallback={<div style={{height:'100vh', background:'#000',width:'100vw'}}></div>}>
+              <About />
+            </Suspense>
+          }
+        />
         <Route path="/experience" element={<></>} />
         <Route path="/photography" element={<></>} />
         <Route path="/blog" element={<></>} />
       </Routes>
-      <Footer />
     </Router>
   );
 }
